@@ -14,12 +14,6 @@ const envPath = path.resolve(process.cwd(), '.env');
 console.log(`환경 변수 파일 경로: ${envPath}`);
 console.log(`파일 존재 여부: ${fs.existsSync(envPath) ? '있음' : '없음'}`);
 
-console.log(process.env.GEMINI_API_KEY, '키 확인');
-// 테스트용 API 키 직접 설정 (기존 환경 변수가 로드되지 않는 경우)
-if (!process.env.GEMINI_API_KEY) {
-  console.log('환경 변수에서 API 키를 찾을 수 없어 직접 설정합니다.');
-}
-
 async function testMenuAnalysis() {
   try {
     console.log('주간 메뉴 분석 테스트를 시작합니다...');
