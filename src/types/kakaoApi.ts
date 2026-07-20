@@ -44,10 +44,7 @@ export interface PostItem {
   status: string;
 }
 
-export interface Posts {
-  items: PostItem[];
-}
-
 export interface ApiResponse {
-  posts: Posts;
+  items: PostItem[];
+  has_next: boolean;
 }

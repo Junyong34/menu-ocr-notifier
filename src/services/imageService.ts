@@ -1,6 +1,5 @@
 import axios from 'axios';
 import { ApiResponse, PostItem } from '../types/kakaoApi';
-import { log } from 'console';
 import { GoogleGenerativeAI } from '@google/generative-ai';
 
 // 이미지 URL을 Gemini API를 통해 분석
@@ -33,7 +32,7 @@ async function analyzeMenuImage(imageUrl: string): Promise<string> {
 
     // Gemini 모델 설정
     const model = genAI.getGenerativeModel({
-      model: 'gemini-2.5-pro-preview-05-06',
+      model: 'gemini-3.1-flash-lite-preview',
     });
 
     // 프롬프트 설정
@@ -95,7 +94,7 @@ export const getLatestWeeklyMenu = async (
     const response = await axios.get<ApiResponse>(url);
 
     // created_at 기준으로 내림차순 정렬
-    const sortedItems = response.data.posts.items.sort(
+    const sortedItems = response.data.items.sort(
       (a, b) => b.created_at - a.created_at,
     );
 
@@ -103,7 +102,7 @@ export const getLatestWeeklyMenu = async (
     const weeklyMenuPost = sortedItems.find(
       (item) =>
         item.title.includes('주간식단메뉴표') ||
-        item.title.includes('주간메뉴표'),
+        item.title.includes('주간메뉴표') ||  item.title.includes('주간메뉴'),
     );
 
     return weeklyMenuPost || null;

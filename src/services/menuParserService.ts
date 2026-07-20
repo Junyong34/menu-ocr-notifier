@@ -155,12 +155,17 @@ function getTodayMenuFromJson(jsonText: string): {
  * @param menuArray 메뉴 배열
  * @returns 포맷된 메뉴 문자열
  */
-function formatMenuArray(menuArray: string[] | null): string {
-  if (!menuArray || menuArray.length === 0 || menuArray[0] === 'null') {
+function formatMenuArray(menuArray: (string | null)[] | null): string {
+  if (!menuArray || menuArray.length === 0) {
     return '정보가 없습니다.';
   }
 
-  return menuArray.map((item) => `- ${item.trim()}`).join('\n');
+  const validItems = menuArray.filter((item): item is string => item != null && item !== 'null');
+  if (validItems.length === 0) {
+    return '정보가 없습니다.';
+  }
+
+  return validItems.map((item) => `- ${item.trim()}`).join('\n');
 }
 
 /**
