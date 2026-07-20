@@ -5,7 +5,7 @@
 ## 기능
 
 - **AI 이미지 분석**: Google Gemini API를 통해 식단표 이미지에서 메뉴 정보를 구조화된 JSON 형식으로 변환
-- **스케줄러스 시스템**: node-cron을 이용하여 주말을 제외한 오전 10시에 시스템 실행
+- **스케줄러스 시스템**: node-cron을 이용하여 주말을 제외한 오전 6시에 시스템 실행
 - **연동 메시지 전달**: Slack으로 오늘의 메뉴를 공유
   - 두 가지 Slack 메시지 포맷 지원: 표준 형식(attachments)과 마크다운 형식(blocks)
 
@@ -34,6 +34,16 @@ SERVER_KILL_KEY=your_server_kill_key
 ```sh
 pnpm start
 ```
+
+### Cron 상태 조회와 수동 실행
+
+- `GET /api/cron/start`: Cron 시작
+- `GET /api/cron/stop`: Cron 중지
+- `GET /api/cron/status`: Cron 활성 상태, 최근 예약 실행, 최근 수동 실행 결과 조회
+- `GET /api/menu/send-menu-to-slack`: 표준 Slack 형식으로 메뉴 수동 전송
+- `GET /api/menu/send-markdown-menu-to-slack`: 마크다운 Slack 형식으로 메뉴 수동 전송
+
+`/api/cron/status`의 실행 기록은 서버 메모리에 보관되며, 서버 재시작 시 초기화됩니다. 오류는 외부 설정값이나 원문 응답을 제외한 요약으로만 반환됩니다.
 
 ## Docker를 통한 실행
 
@@ -79,6 +89,13 @@ docker-compose down
 - **AI 이미지 분석**: Google Gemini
 - **Scheduler**: node-cron
 - **AI API**: Google Gemini
+
+## 디렉터리 역할
+
+- `src/modules/menu-delivery`: 메뉴 분석·Slack 전송 workflow와 실행 기록
+- `src/modules/scheduler`: 예약 실행 제어와 상태 조회
+- `src/controllers`, `src/routes`: HTTP adapter
+- `src/services`: 외부 연동 implementation
 
 ### Gemini API 통합
 

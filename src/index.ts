@@ -155,4 +155,5 @@ function printEndpoints(protocol: string, port: number | string) {
   console.log('\nCron 관련 엔드포인트:');
   console.log(`  - Cron 시작: ${protocol}://localhost:${port}/api/cron/start`);
   console.log(`  - Cron 중지: ${protocol}://localhost:${port}/api/cron/stop`);
+  console.log(`  - Cron 상태: ${protocol}://localhost:${port}/api/cron/status`);
 }
