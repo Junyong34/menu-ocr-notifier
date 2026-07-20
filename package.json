@@ -13,6 +13,7 @@
     "prepare": "husky",
     "test": "ts-node src/scripts/testMenuAnalysis.ts",
     "test:notification": "ts-node src/services/notificationService.test.ts",
+    "test:menu-message": "ts-node src/modules/menu-delivery/menu-message/menuMessage.test.ts",
     "test:menu-delivery": "ts-node src/modules/menu-delivery/menuDelivery.test.ts",
     "test:scheduler": "ts-node src/modules/scheduler/schedulerControl.test.ts",
     "test:slack": "ts-node src/scripts/testMenuAnalysis.ts --slack-test",

@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { SlackMenuMessage } from './menuParserService';
+import type { SlackMenuMessage } from '../modules/menu-delivery/menu-message';
 
 export class NotificationService {
   /**

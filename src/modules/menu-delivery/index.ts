@@ -3,7 +3,7 @@ import {
   parseMenuTextToMarkdownSlackFormat,
   parseMenuTextToSlackFormat,
   SlackMenuMessage,
-} from '../../services/menuParserService';
+} from './menu-message';
 import { NotificationService } from '../../services/notificationService';
 import { createMenuDelivery } from './menuDelivery';
 
