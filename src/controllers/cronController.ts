@@ -13,7 +13,7 @@ interface CronTask {
 let scheduledTask: CronTask | null = null;
 
 export const startCronJob = async (
-  req: Request,
+  _req: Request,
   res: Response,
 ): Promise<void> => {
   try {
@@ -53,7 +53,7 @@ export const startCronJob = async (
 };
 
 export const stopCronJob = async (
-  req: Request,
+  _req: Request,
   res: Response,
 ): Promise<void> => {
   try {

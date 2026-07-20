@@ -102,7 +102,8 @@ export const getLatestWeeklyMenu = async (
     const weeklyMenuPost = sortedItems.find(
       (item) =>
         item.title.includes('주간식단메뉴표') ||
-        item.title.includes('주간메뉴표') ||  item.title.includes('주간메뉴'),
+        item.title.includes('주간메뉴표') ||
+        item.title.includes('주간메뉴'),
     );
 
     return weeklyMenuPost || null;

@@ -15,7 +15,6 @@ const HTTPS_PORT = process.env.HTTPS_PORT || 443;
 const USE_HTTPS = process.env.USE_HTTPS === 'true';
 
 // 서버 인스턴스를 저장할 변수 선언
-let httpServer: http.Server;
 let httpsServer: https.Server | undefined;
 
 // 요청 로깅 미들웨어
@@ -92,7 +91,7 @@ app.use((err: Error, _req: Request, res: Response, _next: NextFunction) => {
 });
 
 // HTTP 서버 시작
-httpServer = http.createServer(app).listen(PORT, () => {
+const httpServer = http.createServer(app).listen(PORT, () => {
   console.log(`HTTP 서버가 포트 ${PORT}에서 실행 중입니다.`);
   printEndpoints('http', PORT);
 });
@@ -156,9 +155,4 @@ function printEndpoints(protocol: string, port: number | string) {
   console.log('\nCron 관련 엔드포인트:');
   console.log(`  - Cron 시작: ${protocol}://localhost:${port}/api/cron/start`);
   console.log(`  - Cron 중지: ${protocol}://localhost:${port}/api/cron/stop`);
-
-  console.log('\n로또 관련 엔드포인트:');
-  console.log(
-    `  - 로또 번호 추천: ${protocol}://localhost:${port}/api/lotto/recommend`,
-  );
 }

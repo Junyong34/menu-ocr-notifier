@@ -4,12 +4,6 @@
  */
 
 import dayjs from 'dayjs';
-import utc from 'dayjs/plugin/utc';
-import timezone from 'dayjs/plugin/timezone';
-
-dayjs.extend(utc);
-dayjs.extend(timezone);
-// dayjs.tz.setDefault('Asia/Seoul'); // 이 줄을 추가합니다.
 
 // Gemini 로고 경로
 const geminiLogo =
@@ -160,7 +154,9 @@ function formatMenuArray(menuArray: (string | null)[] | null): string {
     return '정보가 없습니다.';
   }
 
-  const validItems = menuArray.filter((item): item is string => item != null && item !== 'null');
+  const validItems = menuArray.filter(
+    (item): item is string => item != null && item !== 'null',
+  );
   if (validItems.length === 0) {
     return '정보가 없습니다.';
   }

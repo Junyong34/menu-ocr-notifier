@@ -1,8 +1,5 @@
 import { Request, Response } from 'express';
-import {
-  getLatestWeeklyMenu,
-  getAndAnalyzeWeeklyMenu,
-} from '../services/imageService';
+import { getAndAnalyzeWeeklyMenu } from '../services/imageService';
 import { NotificationService } from '../services/notificationService';
 import {
   parseMenuTextToSlackFormat,
@@ -10,7 +7,7 @@ import {
 } from '../services/menuParserService';
 
 export const getWeeklyMenu = async (
-  req: Request,
+  _req: Request,
   res: Response,
 ): Promise<void> => {
   try {
